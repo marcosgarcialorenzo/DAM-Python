@@ -1,0 +1,5 @@
+[console_scripts]
+catalogo = main:main
+
+[gui_scripts]
+catalogo-gui = main_gui:main
