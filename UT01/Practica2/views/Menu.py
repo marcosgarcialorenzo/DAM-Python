@@ -1,3 +1,5 @@
+from UT01.Practica2.repositories import ProductoRepository
+
 def mostrar_menu():
     opcion = -1
     while opcion != 0:
