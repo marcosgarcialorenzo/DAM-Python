@@ -89,13 +89,18 @@ def mostrar_menu(repo_productos, repo_categorias):
 
         elif opcion == 5:
             print("Alta de categoría")
-            nombre = input("Ingrese el nombre de la categoría: ")
-            descripcion = input("Ingrese la descripción de la categoría (opcional): ") or None
-            id_categoria = repo_categorias.siguiente_id()
-            categoria = Categoria(id=id_categoria, nombre=nombre, descripcion=descripcion)
-            repo_categorias.add_categoria(categoria)
-            print("Categoría añadida con id", id_categoria)
-
+            try:
+                nombre = input("Ingrese el nombre de la categoría: ")
+                descripcion = input("Ingrese la descripción de la categoría (opcional): ") or None
+                id_categoria = repo_categorias.siguiente_id()
+                categoria = Categoria(id=id_categoria, nombre=nombre, descripcion=descripcion)
+                repo_categorias.add_categoria(categoria)
+                print("Categoría añadida con id", id_categoria)
+            except ValidationError as e:
+                for error in e.errors():
+                    print(f"Campo '{error['loc'][0]}': {error['msg']}")
+            except ValueError:
+                print("ERROR: Has escrito letras donde se esperaba un número")
         elif opcion == 6:
             print("Baja de categoría")
             id_categoria = int(input("Ingrese el id de la categoría a eliminar: "))
