@@ -1,5 +1,5 @@
-from Practica2.models.producto import Producto
-from Practica2.models.categoria import Categoria
+from models.producto import Producto
+from models.categoria import Categoria
 from pydantic import ValidationError
 
 
